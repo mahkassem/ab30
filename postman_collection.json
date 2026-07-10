@@ -1,0 +1,42 @@
+{
+  "info": {
+    "name": "AB30 — VastPay Wallet Transfers",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:3000" }
+  ],
+  "item": [
+    {
+      "name": "Health",
+      "request": { "method": "GET", "url": "{{baseUrl}}/health" }
+    },
+    {
+      "name": "List wallets",
+      "request": { "method": "GET", "url": "{{baseUrl}}/wallets" }
+    },
+    {
+      "name": "Get wallet by id",
+      "request": { "method": "GET", "url": "{{baseUrl}}/wallets/4" }
+    },
+    {
+      "name": "Transfer",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Idempotency-Key", "value": "demo-key-001" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"sourceWalletId\": 1,\n  \"destWalletId\": 2,\n  \"amount\": 5000,\n  \"currency\": \"USD\"\n}"
+        },
+        "url": "{{baseUrl}}/transfers"
+      }
+    },
+    {
+      "name": "Ledger entries",
+      "request": { "method": "GET", "url": "{{baseUrl}}/ledger/entries" }
+    }
+  ]
+}

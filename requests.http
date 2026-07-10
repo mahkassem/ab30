@@ -1,0 +1,49 @@
+@base = http://localhost:3000
+
+### Health
+GET {{base}}/health
+
+### List wallets (inspect balances)
+GET {{base}}/wallets
+
+### Get one wallet
+GET {{base}}/wallets/4
+
+### Transfer (your task). $50.00 = 5000 minor units.
+POST {{base}}/transfers
+Content-Type: application/json
+Idempotency-Key: demo-key-001
+
+{
+  "sourceWalletId": 1,
+  "destWalletId": 2,
+  "amount": 5000,
+  "currency": "USD"
+}
+
+### Retry the SAME transfer with the SAME Idempotency-Key (must not move money twice)
+POST {{base}}/transfers
+Content-Type: application/json
+Idempotency-Key: demo-key-001
+
+{
+  "sourceWalletId": 1,
+  "destWalletId": 2,
+  "amount": 5000,
+  "currency": "USD"
+}
+
+### Currency mismatch (USD wallet -> EUR wallet) should be rejected
+POST {{base}}/transfers
+Content-Type: application/json
+Idempotency-Key: demo-key-002
+
+{
+  "sourceWalletId": 1,
+  "destWalletId": 3,
+  "amount": 1000,
+  "currency": "USD"
+}
+
+### Inspect ledger entries recorded by successful transfers
+GET {{base}}/ledger/entries
